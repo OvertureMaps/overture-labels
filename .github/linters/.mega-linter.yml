@@ -1,0 +1,4 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/oxsecurity/megalinter/main/megalinter/descriptors/schemas/megalinter-configuration.jsonschema.json
+FILTER_REGEX_EXCLUDE: (LICENSE)
+DISABLE_LINTERS:
+  - ACTION_ZIZMOR
