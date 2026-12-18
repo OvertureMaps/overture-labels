@@ -5,15 +5,15 @@ which links road lines from other datasets to Overture transportation segments.
 
 These files hold IDs and verdicts only. They carry no geometry and no source
 attributes. Training also needs the feature tables and paired lines, which
-are published separately because they keep their sources' licences.
+are published separately because they keep their sources' licenses.
 
 ## Contents
 
 | Folder | Rows | Contents |
-|---|---:|---|
+| --- | ---: | --- |
 | `pairs/dataset=*/data.csv` | 4,902 | Pair verdicts across 33 datasets: 2,580 `match`, 2,283 `no_match`, 39 `unsure`. |
 | `links/dataset=*/data.csv` | 389 | Reviews of final links for groups in 21 datasets. Not used to train the pair model. |
-| `sources.json` | | Name, licence, attribution and source URL of each dataset. |
+| `sources.json` | | Name, license, attribution and source URL of each dataset. |
 
 ## Pair verdicts (`pairs/`)
 
@@ -27,7 +27,7 @@ roads, see the [labeling rules](https://github.com/brad-richardson/crosswalk/blo
 and the [changes in the rubric by date](https://github.com/brad-richardson/crosswalk/blob/3c33f0747521dd337dff75a28a2555e87891733b/docs/LABELLING.md#which-rules-a-pair-label-was-made-under).
 
 | Column | Meaning |
-|---|---|
+| --- | --- |
 | `gers_id` | Overture segment ID. |
 | `target_id` | Line ID in the dataset, as assigned when the dataset was prepared. |
 | `label` | `match`, `no_match` or `unsure`. Training leaves `unsure` out. |
@@ -43,7 +43,7 @@ Each row reviews the links chosen for one group of lines. The
 `label_semantics` column says how to read it.
 
 | Value | Groups | What the reviewer confirmed |
-|---|---:|---|
+| --- | ---: | --- |
 | `pair` | 319 | The exact links in `selected_edges`. An empty list rejects every candidate. |
 | `set` | 70 | Only the membership in `ref_ids` and `target_ids`. Leave these groups out of edge metrics. |
 
