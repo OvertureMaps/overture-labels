@@ -3,9 +3,10 @@
 Labels for the transportation matcher in [OvertureMaps/matchers](https://github.com/OvertureMaps/matchers),
 which links road lines from other datasets to Overture transportation segments.
 
-These files hold IDs and verdicts only. They carry no geometry and no source
-attributes. Training also needs the feature tables and paired lines, which
-are published separately because they keep their sources' licenses.
+These files hold IDs, verdicts and overlap fractions. They carry no line
+geometry and no source attributes. Training also needs the feature tables
+and paired lines, which are published separately because they keep their
+sources' licenses.
 
 ## Contents
 
@@ -41,11 +42,11 @@ feature tables. `unsure` rows and the `us_montana_missoula` dataset stay out.
 | `gers_id`                                                            | Overture segment ID.                                                                                               |
 | `target_id`                                                          | Line ID in the dataset, as assigned when the dataset was prepared.                                                 |
 | `label`                                                              | `match`, `no_match` or `unsure`. Training leaves `unsure` out.                                                     |
-| `labeler`, `labeled_at`, `session_id`                                | Who gave the verdict, when, and in which labelling session.                                                        |
+| `labeler`, `labeled_at`, `session_id`                                | Who gave the verdict, when (ISO 8601, UTC), and in which labelling session.                                        |
 | `original_decision`, `original_confidence`                           | The matcher's decision and score at labelling time.                                                                |
 | `ref_start_pct`, `ref_end_pct`, `target_start_pct`, `target_end_pct` | The overlap shown to the labeller, as fractions along each line.                                                   |
 | `is_subsegment`                                                      | The labelling tool's flag for an overlap that covers only part of a line. It is not recomputed from the fractions. |
-| `ref_data_version`, `target_data_version`, `feature_version`         | Data and feature versions at labelling time, where recorded.                                                       |
+| `ref_data_version`, `target_data_version`                            | Data versions at labelling time, where recorded.                                                                   |
 
 ## Link reviews (`links/`)
 
@@ -72,9 +73,18 @@ with `panel_`) and 37 from a person. All 70 `set` reviews come from a person.
 | `ref_ids`, `target_ids`               | JSON lists of the group's segments and lines, for `set` rows.                                                                |
 | `notes`                               | Free text from the reviewer.                                                                                                 |
 
-## Credits
+## License and credits
 
-The verdicts are licensed under this repository's [CC BY 4.0 license](../../../LICENSE).
-The IDs refer to data from the [Overture Maps Foundation](https://overturemaps.org/)
-and from the datasets listed in [sources.json](sources.json), which remain
-under their own terms.
+This repository's [CC BY 4.0 license](../../../LICENSE) covers what the
+labellers created: the verdicts, the link selections, the notes and when
+each was made.
+
+The IDs are references to data from the [Overture Maps Foundation](https://overturemaps.org/)
+and from the datasets listed in [sources.json](sources.json). Those data
+remain under their own terms, which `sources.json` records. The overlap
+fractions are measurements of those data, included so a verdict can be
+read against the stretch it was made on.
+
+`sources.json` gives the URL each dataset was downloaded from. Some of
+those URLs no longer resolve. The copies used for training are archived
+with the matcher's feature tables.
