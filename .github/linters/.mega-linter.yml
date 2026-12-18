@@ -1,4 +1,6 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/oxsecurity/megalinter/main/megalinter/descriptors/schemas/megalinter-configuration.jsonschema.json
 FILTER_REGEX_EXCLUDE: (LICENSE|\.github/linters/)
+# sources.json files quote each dataset's own attribution and URLs, in several languages.
+SPELL_FILTER_REGEX_EXCLUDE: (labels/.*/sources\.json)
 DISABLE_LINTERS:
   - ACTION_ZIZMOR
