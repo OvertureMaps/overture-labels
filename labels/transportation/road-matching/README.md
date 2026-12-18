@@ -3,6 +3,9 @@
 Labels for the transportation matcher in [OvertureMaps/matchers](https://github.com/OvertureMaps/matchers),
 which links road lines from other datasets to Overture transportation segments.
 
+Every pair here is a road and an Overture `road` segment. There are no labels
+for rail or water segments, ferries included.
+
 These files hold IDs, verdicts and overlap fractions. They carry no line
 geometry and no source attributes. Training also needs the feature tables
 and paired lines, which are published separately because they keep their
