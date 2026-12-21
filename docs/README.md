@@ -11,3 +11,5 @@ Label data lives under [`labels/`](../labels/). The repository holds data and do
 ## License
 
 The data in this repository is licensed under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). See [LICENSE](../LICENSE) for the full license text.
+
+A folder's README can narrow this. Where a label set refers to data from other sources, it says which parts the license covers and records the sources' own terms. The [road matching labels](../labels/transportation/road-matching/README.md) are one example.
