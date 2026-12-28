@@ -117,22 +117,6 @@
       "license_url": "https://data.overheid.nl/dataset/14767-nwb---wegen",
       "source_url": "https://service.pdok.nl/rws/nationaal-wegenbestand-wegen/atom/downloads/nwb_wegen.gpkg"
     },
-    "sg_singapore_footpaths": {
-      "display_name": "LTA Singapore Footpaths",
-      "license": "LicenseRef-Singapore-Open-Data-Licence-1.0",
-      "license_note": "Singapore Open Data Licence v1.0.",
-      "attribution": "Contains information from the LTA Footpath dataset accessed on 2026-07-05 from LTA DataMall (https://datamall.lta.gov.sg), made available under the terms of the Singapore Open Data Licence version 1.0 (https://datamall.lta.gov.sg/content/datamall/en/SingaporeOpenDataLicence.html).",
-      "license_url": "https://datamall.lta.gov.sg/content/datamall/en/SingaporeOpenDataLicence.html",
-      "source_url": "https://datamall.lta.gov.sg/content/dam/datamall/datasets/Geospatial/Footpath.zip"
-    },
-    "sg_singapore_roads": {
-      "display_name": "LTA Singapore Roads",
-      "license": "LicenseRef-Singapore-Open-Data-Licence-1.0",
-      "license_note": "Singapore Open Data Licence v1.0.",
-      "attribution": "Contains information from LTA DataMall (Road Section Line) accessed on 2026-07-05 from https://datamall.lta.gov.sg which is made available under the terms of the Singapore Open Data Licence version 1.0 (https://datamall.lta.gov.sg/content/datamall/en/SingaporeOpenDataLicence.html).",
-      "license_url": "https://datamall.lta.gov.sg/content/datamall/en/SingaporeOpenDataLicence.html",
-      "source_url": "https://datamall.lta.gov.sg/content/dam/datamall/datasets/Geospatial/RoadSectionLine.zip"
-    },
     "tn_tunis_ml_roads": {
       "display_name": "Tunis ML-Extracted Roads (Microsoft)",
       "license": "ODbL-1.0",
@@ -171,46 +155,6 @@
       "attribution": "Contains street data from the City of Boston (Analyze Boston, data.boston.gov), released into the public domain under the Open Data Commons Public Domain Dedication and License (PDDL) 1.0.",
       "license_url": "https://data.boston.gov/dataset/city-of-boston-managed-streets",
       "source_url": "https://services.arcgis.com/sFnw0xNflSi8J0uh/arcgis/rest/services/City_of_Boston_Managed_Streets/FeatureServer/0"
-    },
-    "us_fort_collins_sidewalks": {
-      "display_name": "Fort Collins Sidewalks",
-      "license": "unknown",
-      "license_note": "No licence stated. The item carries only a GIS data and map disclaimer (as is, no warranty), and the city's open data page encourages use of its published data. Pending review.",
-      "attribution": "City of Fort Collins, Colorado — GIS open data",
-      "license_url": "https://city-of-fort-collins-gis-fcgov.hub.arcgis.com/pages/open-data",
-      "source_url": "https://services1.arcgis.com/dLpFH5mwVvxSN4OE/arcgis/rest/services/Sidewalks/FeatureServer/0"
-    },
-    "us_fort_collins_streets": {
-      "display_name": "Fort Collins Streets",
-      "license": "unknown",
-      "license_note": "No licence stated. The item carries only a GIS data and map disclaimer (as is, no warranty), and the city's open data page encourages use of its published data. Pending review.",
-      "attribution": "City of Fort Collins, Colorado — GIS open data",
-      "license_url": "https://www.arcgis.com/sharing/rest/content/items/f6380ef587ac4e54aaf988b15d8d1746?f=pjson",
-      "source_url": "https://services1.arcgis.com/dLpFH5mwVvxSN4OE/arcgis/rest/services/Street_Centerlines/FeatureServer/0"
-    },
-    "us_frisco_trails": {
-      "display_name": "Frisco Trails",
-      "license": "unknown",
-      "license_note": "No licence stated. The city made the data available for public download, at the user's own risk, with warranty disclaimers. Pending review.",
-      "attribution": "City of Frisco, Texas — GIS open data",
-      "license_url": "https://maps.friscotexas.gov/gis/rest/services/Public/Search_Layers/MapServer/info/metadata",
-      "source_url": "https://maps.friscotexas.gov/gis/rest/services/Public/FriscoCommunityMaps/FeatureServer/10"
-    },
-    "us_montana_helena": {
-      "display_name": "Montana Roads (Helena)",
-      "license": "unknown",
-      "license_note": "No licence stated. The Montana State Library provides the framework for informational use and as a convenience to the public, and it combines data from tribal, federal, state, county and city providers. Pending review.",
-      "attribution": "Montana State Library (MSDI Transportation Framework)",
-      "license_url": "https://mslservices.mt.gov/Geographic_Information/Data/DataList/datalist_Details.aspx?did=%7B3bbaa8f7-c243-4340-b6a3-114c9fbe514b%7D",
-      "source_url": "https://gisservicemt.gov/arcgis/rest/services/MSDI_Framework/MontanaTransportation/MapServer/0"
-    },
-    "us_montana_missoula": {
-      "display_name": "Montana Roads (Missoula)",
-      "license": "unknown",
-      "license_note": "No licence stated. The Montana State Library provides the framework for informational use and as a convenience to the public, and it combines data from tribal, federal, state, county and city providers. Pending review.",
-      "attribution": "Montana State Library (MSDI Transportation Framework)",
-      "license_url": "https://mslservices.mt.gov/Geographic_Information/Data/DataList/datalist_Details.aspx?did=%7B3bbaa8f7-c243-4340-b6a3-114c9fbe514b%7D",
-      "source_url": "https://gisservicemt.gov/arcgis/rest/services/MSDI_Framework/MontanaTransportation/MapServer/0"
     },
     "us_philadelphia_sidewalks": {
       "display_name": "Philadelphia Sidewalks",

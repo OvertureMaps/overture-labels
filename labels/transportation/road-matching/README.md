@@ -9,16 +9,16 @@ networks or hiking routes, which Overture also maps as `road` segments. There
 are no labels for rail or water segments, ferries included.
 
 These files hold IDs and verdicts. They carry no line geometry, no source
-attributes and no measurements computed from the geometry. Training also
-needs the feature tables and paired lines, which are published separately
-because they keep their sources' licenses.
+attributes and no overlap fractions. Training also needs the feature tables
+and paired lines, which are published separately because they keep their
+sources' licenses.
 
 ## Contents
 
 | Folder                     |  Rows | Contents                                                                            |
 | -------------------------- | ----: | ----------------------------------------------------------------------------------- |
-| `pairs/dataset=*/data.csv` | 4,808 | Pair verdicts across 32 datasets: 2,552 `match`, 2,217 `no_match`, 39 `unsure`.     |
-| `links/dataset=*/data.csv` |   383 | Reviews of final links for groups in 20 datasets. Not used to train the pair model. |
+| `pairs/dataset=*/data.csv` | 3,716 | Pair verdicts across 25 datasets: 1,908 `match`, 1,776 `no_match`, 32 `unsure`.     |
+| `links/dataset=*/data.csv` |   316 | Reviews of final links for groups in 14 datasets. Not used to train the pair model. |
 | `sources.json`             |       | Name, license, attribution and source URL of each dataset.                          |
 
 ## Pair verdicts (`pairs/`)
@@ -32,7 +32,7 @@ One person supplied every verdict. For ambiguous junctions and divided
 roads, see the [labeling rules](https://github.com/brad-richardson/crosswalk/blob/3c33f0747521dd337dff75a28a2555e87891733b/docs/MATCHING_MERGING_RULES.md#labeling-contract)
 and the [changes in the rubric by date](https://github.com/brad-richardson/crosswalk/blob/3c33f0747521dd337dff75a28a2555e87891733b/docs/LABELLING.md#which-rules-a-pair-label-was-made-under).
 
-313 verdicts were revised in audits in December 2026. Their `session_id`
+247 verdicts were revised in audits in December 2026. Their `session_id`
 is a descriptive name such as `label-audit-2026-12-10-pass1`, where other
 rows have an eight-character code.
 An LLM audit or a written rule chose which pairs to review again, mostly
@@ -41,19 +41,17 @@ pair or approved a batch under the rule. These rows are not a random sample.
 
 ### Rows the matcher doesn't train on
 
-The matcher's training uses 4,420 of the 4,769 `match` and `no_match` rows.
-The other 349 are left out for two reasons, both applied while the matcher's
+The matcher's training uses 3,422 of the 3,684 `match` and `no_match` rows.
+The other 262 are left out for two reasons, both applied while the matcher's
 feature tables were built:
 
-- 313 rows were parked when the labelled lines were checked against the
+- 236 rows were parked when the labelled lines were checked against the
   2026-11-18.0 data snapshot. Either the Overture segment or the dataset
   line had disappeared or changed too much, so the pair has no features.
-  About 280 of them are a missing or changed Overture segment.
-- 36 `no_match` rows were dropped because the two lines are more than
+- 26 `no_match` rows were dropped because the two lines are more than
   1,000 m apart, which the training validator treats as an invalid pair.
 
-The 39 `unsure` rows, including all 4 rows of `us_montana_missoula`, are
-never trained on.
+The 32 `unsure` rows are never trained on.
 
 | Column                                     | Meaning                                                                                 |
 | ------------------------------------------ | --------------------------------------------------------------------------------------- |
@@ -78,11 +76,11 @@ Each row reviews the links chosen for one group of lines. The
 
 | Value  | Groups | What the reviewer confirmed                                                                |
 | ------ | -----: | ------------------------------------------------------------------------------------------ |
-| `pair` |    314 | The exact links in `selected_edges`. An empty list rejects every candidate.                |
-| `set`  |     69 | Only the membership in `ref_ids` and `target_ids`. Leave these groups out of edge metrics. |
+| `pair` |    258 | The exact links in `selected_edges`. An empty list rejects every candidate.                |
+| `set`  |     58 | Only the membership in `ref_ids` and `target_ids`. Leave these groups out of edge metrics. |
 
-Of the 314 `pair` reviews, 278 come from an LLM panel and 36 from a person.
-All 69 `set` reviews come from a person. A panel review has a `labeler` like
+Of the 258 `pair` reviews, 223 come from an LLM panel and 35 from a person.
+All 58 `set` reviews come from a person. A panel review has a `labeler` like
 `panel_unanimous_v7`: every voter on that panel agreed, and the suffix names
 the panel's version (`v1`, `v3`, `v5` or `v7`), whose voters are described in
 the crosswalk [labelling docs](https://github.com/brad-richardson/crosswalk/blob/3c33f0747521dd337dff75a28a2555e87891733b/docs/LABELLING.md).
@@ -117,10 +115,9 @@ remain under their own terms, which `sources.json` records.
 
 In `sources.json`, `license` is an [SPDX](https://spdx.org/licenses/)
 identifier where one exists, `LicenseRef-<name>` for a named set of terms
-without one, `US-PD` for works of the U.S. federal government, and `unknown`
-where the source doesn't state a license. `license_note` spells out the terms,
-and every `unknown` is pending review. `license_url` points at the terms, or
-at the page whose disclaimer is the only statement the source makes.
+without one, or `US-PD` for works of the U.S. federal government.
+`license_note` spells out the terms where needed, and `license_url` points
+at the license or terms page.
 
 `sources.json` gives the URL each dataset was downloaded from. Some of
 those URLs no longer resolve. The copies used for training are archived
