@@ -124,14 +124,6 @@
       "license_url": "https://github.com/microsoft/RoadDetections/blob/main/LICENSE",
       "source_url": "https://usaminedroads.z19.web.core.windows.net/drops/2025.04.28/Northern_Africa.zip"
     },
-    "us_austin_sidewalks": {
-      "display_name": "Austin Sidewalks",
-      "license": "LicenseRef-Austin-Open-Data-Terms-of-Use",
-      "license_note": "City of Austin Open Data Terms of Use: datasets are offered free and without restriction and are in the public domain unless the metadata says otherwise. Not a federal work.",
-      "attribution": "City of Austin, Texas — Open Data Portal (data.austintexas.gov)",
-      "license_url": "https://data.austintexas.gov/stories/s/City-of-Austin-Open-Data-Terms-of-Use/ranj-cccq/",
-      "source_url": "https://services.arcgis.com/0L95CJ0VTaxqcmED/ArcGIS/rest/services/Completed_Sidewalks/FeatureServer/0"
-    },
     "us_boston_bike_network": {
       "display_name": "Boston Bicycle Network 2024",
       "license": "PDDL-1.0",

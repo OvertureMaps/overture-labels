@@ -17,8 +17,8 @@ sources' licenses.
 
 | Folder                     |  Rows | Contents                                                                            |
 | -------------------------- | ----: | ----------------------------------------------------------------------------------- |
-| `pairs/dataset=*/data.csv` | 3,716 | Pair verdicts across 25 datasets: 1,908 `match`, 1,776 `no_match`, 32 `unsure`.     |
-| `links/dataset=*/data.csv` |   316 | Reviews of final links for groups in 14 datasets. Not used to train the pair model. |
+| `pairs/dataset=*/data.csv` | 3,622 | Pair verdicts across 24 datasets: 1,842 `match`, 1,750 `no_match`, 30 `unsure`.     |
+| `links/dataset=*/data.csv` |   307 | Reviews of final links for groups in 13 datasets. Not used to train the pair model. |
 | `sources.json`             |       | Name, license, attribution and source URL of each dataset.                          |
 
 ## Pair verdicts (`pairs/`)
@@ -32,7 +32,7 @@ One person supplied every verdict. For ambiguous junctions and divided
 roads, see the [labeling rules](https://github.com/brad-richardson/crosswalk/blob/3c33f0747521dd337dff75a28a2555e87891733b/docs/MATCHING_MERGING_RULES.md#labeling-contract)
 and the [changes in the rubric by date](https://github.com/brad-richardson/crosswalk/blob/3c33f0747521dd337dff75a28a2555e87891733b/docs/LABELLING.md#which-rules-a-pair-label-was-made-under).
 
-247 verdicts were revised in audits in December 2026. Their `session_id`
+234 verdicts were revised in audits in December 2026. Their `session_id`
 is a descriptive name such as `label-audit-2026-12-10-pass1`, where other
 rows have an eight-character code.
 An LLM audit or a written rule chose which pairs to review again, mostly
@@ -41,17 +41,17 @@ pair or approved a batch under the rule. These rows are not a random sample.
 
 ### Rows the matcher doesn't train on
 
-The matcher's training uses 3,422 of the 3,684 `match` and `no_match` rows.
-The other 262 are left out for two reasons, both applied while the matcher's
+The matcher's training uses 3,331 of the 3,592 `match` and `no_match` rows.
+The other 261 are left out for two reasons, both applied while the matcher's
 feature tables were built:
 
-- 236 rows were parked when the labelled lines were checked against the
+- 235 rows were parked when the labelled lines were checked against the
   2026-11-18.0 data snapshot. Either the Overture segment or the dataset
   line had disappeared or changed too much, so the pair has no features.
 - 26 `no_match` rows were dropped because the two lines are more than
   1,000 m apart, which the training validator treats as an invalid pair.
 
-The 32 `unsure` rows are never trained on.
+The 30 `unsure` rows are never trained on.
 
 | Column                                     | Meaning                                                                                 |
 | ------------------------------------------ | --------------------------------------------------------------------------------------- |
@@ -76,11 +76,11 @@ Each row reviews the links chosen for one group of lines. The
 
 | Value  | Groups | What the reviewer confirmed                                                                |
 | ------ | -----: | ------------------------------------------------------------------------------------------ |
-| `pair` |    258 | The exact links in `selected_edges`. An empty list rejects every candidate.                |
-| `set`  |     58 | Only the membership in `ref_ids` and `target_ids`. Leave these groups out of edge metrics. |
+| `pair` |    251 | The exact links in `selected_edges`. An empty list rejects every candidate.                |
+| `set`  |     56 | Only the membership in `ref_ids` and `target_ids`. Leave these groups out of edge metrics. |
 
-Of the 258 `pair` reviews, 223 come from an LLM panel and 35 from a person.
-All 58 `set` reviews come from a person. A panel review has a `labeler` like
+Of the 251 `pair` reviews, 216 come from an LLM panel and 35 from a person.
+All 56 `set` reviews come from a person. A panel review has a `labeler` like
 `panel_unanimous_v7`: every voter on that panel agreed, and the suffix names
 the panel's version (`v1`, `v3`, `v5` or `v7`), whose voters are described in
 the crosswalk [labelling docs](https://github.com/brad-richardson/crosswalk/blob/3c33f0747521dd337dff75a28a2555e87891733b/docs/LABELLING.md).
