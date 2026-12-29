@@ -19,7 +19,7 @@ sources' licenses.
 | -------------------------- | ----: | ----------------------------------------------------------------------------------- |
 | `pairs/dataset=*/data.csv` | 3,622 | Pair verdicts across 24 datasets: 1,842 `match`, 1,750 `no_match`, 30 `unsure`.     |
 | `links/dataset=*/data.csv` |   307 | Reviews of final links for groups in 13 datasets. Not used to train the pair model. |
-| `sources.json`             |       | Name, license, attribution and source URL of each dataset.                          |
+| `sources.json`             |       | Maps each dataset folder to its provider and resource in `overture-providers`.      |
 
 ## Pair verdicts (`pairs/`)
 
@@ -111,14 +111,10 @@ each was made.
 
 The IDs are references to data from the [Overture Maps Foundation](https://overturemaps.org/)
 and from the datasets listed in [sources.json](sources.json). Those data
-remain under their own terms, which `sources.json` records.
+remain under their own terms.
 
-In `sources.json`, `license` is an [SPDX](https://spdx.org/licenses/)
-identifier where one exists, `LicenseRef-<name>` for a named set of terms
-without one, or `US-PD` for works of the U.S. federal government.
-`license_note` spells out the terms where needed, and `license_url` points
-at the license or terms page.
-
-`sources.json` gives the URL each dataset was downloaded from. Some of
-those URLs no longer resolve. The copies used for training are archived
+Each entry in `sources.json` points to a `{provider, resource}` pair in
+[OvertureMaps/overture-providers](https://github.com/OvertureMaps/overture-providers/tree/main/packages/overture_dataset_configs/overture_dataset_configs/datasets)
+(under the `labels` theme), which holds the source URL, license, and
+attribution for every dataset. The copies used for training are archived
 with the matcher's feature tables.
